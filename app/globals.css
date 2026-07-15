@@ -27,6 +27,18 @@
     -webkit-text-size-adjust: none;
   }
 
+  /*
+    スマホ（900px 未満）では基準フォントが 22px と大きめのため、
+    段落文（p）のみ少し小さく調整する。見出し・ボタン・
+    サイズ指定済みの要素（Tailwind の text-* ユーティリティが付く p）は
+    ユーティリティ側の指定が優先されるため影響を受けない。
+  */
+  @media screen and (max-width: 899px) {
+    p {
+      font-size: 0.85rem;
+    }
+  }
+
   img {
     border: none;
     max-width: 100%;

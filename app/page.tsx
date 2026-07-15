@@ -80,7 +80,15 @@ export default function HomePage() {
               sizes="300px"
             />
           </a>
-          <p>PDFはこちら（約330KB）</p>
+          <p>
+            <a
+              href="/images/ペット合同墓建立のためのグラウンドファンディングのご案内.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              PDFはこちら（約330KB）
+            </a>
+          </p>
           <p>
             <strong>大切な家族に、安らぎの場所を</strong>
           </p>

@@ -12,10 +12,19 @@ const slides = [
 
 export default function Slideshow() {
   const [index, setIndex] = useState(0);
+  // 各スライドの「活性化回数」。アクティブになった瞬間だけ値が変わり、
+  // その画像の <Image> を再マウントして kenburns を頭から再生する。
+  // 非アクティブになっても値は据え置くので再マウントされず、
+  // フェードアウト中もズームが継続する（等倍への戻り＝静止が発生しない）。
+  const [keys, setKeys] = useState(() => slides.map(() => 0));
 
   useEffect(() => {
     const timer = setInterval(() => {
-      setIndex((i) => (i + 1) % slides.length);
+      setIndex((i) => {
+        const next = (i + 1) % slides.length;
+        setKeys((ks) => ks.map((k, j) => (j === next ? k + 1 : k)));
+        return next;
+      });
     }, 6000); // 元の delay: 6000 に合わせる
     return () => clearInterval(timer);
   }, []);
@@ -32,14 +41,13 @@ export default function Slideshow() {
             }`}
           >
             <Image
+              key={keys[i]}
               src={src}
               alt=""
               fill
               priority={i === 0}
               sizes="100vw"
-              className={`object-cover ${
-                i === index ? "animate-kenburns" : ""
-              }`}
+              className="object-cover animate-kenburns"
             />
           </div>
         ))}

@@ -43,7 +43,10 @@ const config: Config = {
         },
       },
       animation: {
-        kenburns: "kenburns 10s ease-out both",
+        // linear で等速ズームさせ、表示時間(6s)＋クロスフェード(2s)の
+        // 8s いっぱいまで動かし続ける。これにより切替直前に静止せず、
+        // ズームインの終盤とフェードアウトが重なって進む。
+        kenburns: "kenburns 8s linear both",
       },
     },
   },
