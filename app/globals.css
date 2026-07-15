@@ -1,0 +1,139 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  既存 css/style.css の基調（配色・フォント・行間・見出し・テーブル等）を
+  Tailwind のレイヤーで再構築。デザインは一新せず現行サイトの雰囲気を保つ。
+*/
+
+@layer base {
+  html,
+  body {
+    font-size: 22px; /* 基準フォントサイズ（小さな端末） */
+    overflow-x: hidden;
+  }
+
+  @media screen and (min-width: 900px) {
+    html,
+    body {
+      font-size: 16px; /* 900px以上の基準フォントサイズ */
+    }
+  }
+
+  body {
+    @apply bg-body-bg text-body font-sans;
+    line-height: 2;
+    -webkit-text-size-adjust: none;
+  }
+
+  img {
+    border: none;
+    max-width: 100%;
+    height: auto;
+    vertical-align: middle;
+  }
+
+  a {
+    color: inherit;
+    transition: 0.3s;
+  }
+  a:hover {
+    opacity: 0.8;
+  }
+
+  table {
+    border-collapse: collapse;
+  }
+}
+
+@layer components {
+  /* mainブロックの h2 見出し（中央寄せ・英字サブ付き） */
+  .heading-main {
+    text-align: center;
+    font-size: 2.8rem;
+    font-weight: normal;
+    letter-spacing: 0.1em;
+    margin-bottom: 2em;
+  }
+  .heading-main span {
+    display: block;
+    font-size: 0.3em;
+    opacity: 0.5;
+    letter-spacing: 0.5em;
+  }
+
+  /* h2.normal（左寄せ・下線タイプ） */
+  .heading-normal {
+    text-align: left;
+    font-size: 2rem;
+    font-weight: normal;
+    border-bottom: 1px solid #d1d3d3;
+    margin-bottom: 0.5em;
+  }
+
+  /* .ta1 テーブル */
+  .ta1 {
+    border-top: 1px solid #ccc;
+    width: 100%;
+    margin: 0 auto 2em;
+  }
+  .ta1 tr {
+    border-bottom: 1px solid #ccc;
+  }
+  .ta1 th,
+  .ta1 td {
+    padding: 10px 5px;
+    word-break: break-all;
+  }
+  .ta1 th {
+    width: 30%;
+    text-align: left;
+    background: #f7f7f7;
+    font-weight: normal;
+  }
+  @media screen and (min-width: 900px) {
+    .ta1 th,
+    .ta1 td {
+      padding: 20px 15px;
+    }
+    .ta1 th {
+      width: 20%;
+    }
+  }
+
+  /* bg1（背景色付きブロック） */
+  .bg1 {
+    @apply bg-secondary text-primary-text;
+  }
+
+  /* 一覧ボタン（トップページのカード内） */
+  .btn-primary {
+    display: block;
+    text-decoration: none;
+    text-align: center;
+    @apply bg-primary text-primary-text;
+    padding: 5px 10px;
+    margin-top: 1rem;
+  }
+}
+
+/* 本文フェードイン（元の body の opa1 アニメーションを踏襲） */
+@keyframes opa1 {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* スマホ用メニューのスライドイン（元の animation1 を踏襲） */
+@keyframes menuSlide {
+  0% {
+    left: -200px;
+  }
+  100% {
+    left: 0;
+  }
+}
