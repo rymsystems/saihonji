@@ -62,27 +62,27 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ペット合同墓 グラウンドファンディング */}
+      {/* ペット合同墓 クラウドファンディング */}
       <section className="px-[5%] py-[2%]">
         <div className="text-center">
           <h3 className="text-[1.3rem]">
-            ペット合同墓建立のためのグラウンドファンディングのご案内
+            ペット合同墓建立のためのクラウドファンディングのご案内
           </h3>
           <a
-            href="/images/ペット合同墓建立のためのグラウンドファンディングのご案内.pdf"
+            href="/images/pet-memorial-crowdfunding.pdf"
             target="_blank"
             rel="noopener noreferrer"
           >
             <ContentImage
               name="petogoudohaka.png"
-              alt="ペット合同墓建立のためのグラウンドファンディングのご案内"
+              alt="ペット合同墓建立のためのクラウドファンディングのご案内"
               className="mx-auto inline-block"
               sizes="300px"
             />
           </a>
           <p>
             <a
-              href="/images/ペット合同墓建立のためのグラウンドファンディングのご案内.pdf"
+              href="/images/pet-memorial-crowdfunding.pdf"
               target="_blank"
               rel="noopener noreferrer"
             >
