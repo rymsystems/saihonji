@@ -14,3 +14,8 @@ test("見出しと画像の代替テキストはクラウドファンディン�
   assert.ok(page.includes("ペット合同墓建立のためのクラウドファンディングのご案内\n"));
   assert.ok(page.includes('alt="ペット合同墓建立のためのクラウドファンディングのご案内"'));
 });
+
+test("トップページに「グラウンドファンディング」の誤記が残っていない", () => {
+  assert.ok(!page.includes("グラウンド"));
+  assert.ok(page.includes("募集方法:クラウドファンディング"));
+});
